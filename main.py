@@ -3,6 +3,18 @@ import os
 import platform
 from pathlib import Path
 
+import numpy as np
+
+# NumPy 2 removed legacy aliases like np.int and np.float that this project still uses.
+for _legacy_name, _replacement in {
+    'float': float,
+    'int': int,
+    'bool': bool,
+    'complex': complex,
+}.items():
+    if not hasattr(np, _legacy_name):
+        setattr(np, _legacy_name, _replacement)
+
 from xlib import appargs as lib_appargs
 from xlib import os as lib_os
 
